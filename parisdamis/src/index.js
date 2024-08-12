@@ -7,15 +7,15 @@ import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+    <React.StrictMode>
+        <App />
+    </React.StrictMode>
 );
 
-// Si vous voulez commencer à mesurer les performances de votre application,
-// passez une fonction pour enregistrer les résultats (par exemple : reportWebVitals(console.log))
-// ou envoyez-les à un point d'analyse. Apprenez-en plus : https://bit.ly/CRA-vitals
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
 
-// Enregistrer le service worker
+// Register the service worker
 serviceWorkerRegistration.register();

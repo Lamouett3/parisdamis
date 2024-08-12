@@ -1,11 +1,8 @@
-// public/service-worker.js
-
 const CACHE_NAME = "version-1";
 const urlsToCache = ["index.html", "offline.html"];
 
 const self = this;
 
-// Installer un service worker
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -15,7 +12,6 @@ self.addEventListener("install", (event) => {
   );
 });
 
-// Écouter les requêtes
 self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then(() => {
@@ -24,7 +20,6 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
-// Activer le service worker
 self.addEventListener("activate", (event) => {
   const cacheWhitelist = [];
   cacheWhitelist.push(CACHE_NAME);
