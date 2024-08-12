@@ -13,10 +13,30 @@ function App() {
         { participants: 'Alice, Charlie', stake: '200$', duration: 0, isCompleted: true, result: 'Charlie wins' }
     ]);
 
+    const addBet = (newBet) => {
+        setBets(currentBets => {
+            const updatedBets = [...currentBets, newBet];
+            console.log("Updated Bets:", updatedBets);  // Debugging: Show updated bets
+            return updatedBets;
+        });
+    };
+
+    const handleNewBet = () => {
+        const newBet = {
+            participants: 'Dave, Eva', // Assurez-vous que les noms sont bien formatés
+            stake: '150$', // Vérifiez le format des montants des enjeux
+            duration: 10, // Assurez-vous que la durée est un nombre valide
+            isCompleted: false // Ceci est crucial pour que le pari apparaisse dans les paris en cours
+        };
+        addBet(newBet);
+        console.log("New Bet Added: ", newBet); // Vérifiez que le pari ajouté est correct
+    };
+
     return (
         <div className="App">
             <Header />
             <Main />
+            <button onClick={handleNewBet}>Ajouter un Pari</button> {/* Button to add a bet */}
             <CreateBetGroup />
             <BetsInProgress bets={bets} />
             <CompletedBets bets={bets} />

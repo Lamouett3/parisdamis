@@ -1,29 +1,12 @@
-/* Styles pour les paris en cours */
-.bets-in-progress {
-    margin: 20px;
-    padding: 20px;
-    background-color: #f0f0f0;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.bets-in-progress h2 {
-    color: #2a9d8f;
-}
-
+/* Styles for the BetsInProgress component */
 .bets-in-progress ul {
-    list-style: none;
+    list-style-type: none;
     padding: 0;
 }
 
 .bets-in-progress li {
+    background-color: #f4f4f4;
+    margin: 8px 0;
     padding: 10px;
-    margin-top: 10px;
-    background-color: white;
-    border: 1px solid #ccc;
     border-radius: 5px;
-}
-
-.bets-in-progress li p {
-    margin: 5px 0;
 }

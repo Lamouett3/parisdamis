@@ -1,9 +1,11 @@
 import React from 'react';
-import './BetsInProgress.css';
+import './BetsInProgress.css'; // Ensure you have this CSS file
 
 const BetsInProgress = ({ bets }) => {
+    console.log("Paris en cours: ", bets.filter(bet => !bet.isCompleted)); // Debug pour voir les données filtrées
+
     return (
-        <div className="bets-in-progress">
+        <div>
             <h2>Paris en Cours</h2>
             <ul>
                 {bets.filter(bet => !bet.isCompleted).map((bet, index) => (

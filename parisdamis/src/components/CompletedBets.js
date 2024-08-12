@@ -1,9 +1,9 @@
 import React from 'react';
-import './CompletedBets.css';
+import './CompletedBets.css'; // Ensure you have this CSS file
 
 const CompletedBets = ({ bets }) => {
     return (
-        <div className="completed-bets">
+        <div>
             <h2>Paris Terminés</h2>
             <ul>
                 {bets.filter(bet => bet.isCompleted).map((bet, index) => (

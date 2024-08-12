@@ -1,29 +1,12 @@
-/* Styles pour les paris terminés */
-.completed-bets {
-    margin: 20px;
-    padding: 20px;
-    background-color: #f0f0f0;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.completed-bets h2 {
-    color: #e76f51;
-}
-
+/* Styles for the CompletedBets component */
 .completed-bets ul {
-    list-style: none;
+    list-style-type: none;
     padding: 0;
 }
 
 .completed-bets li {
+    background-color: #f4f4f4;
+    margin: 8px 0;
     padding: 10px;
-    margin-top: 10px;
-    background-color: white;
-    border: 1px solid #ccc;
     border-radius: 5px;
-}
-
-.completed-bets li p {
-    margin: 5px 0;
 }
