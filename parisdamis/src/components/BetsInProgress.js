@@ -1,8 +1,9 @@
-import React from 'react';
-import './BetsInProgress.css'; // Ensure you have this CSS file
+import React, { useContext } from 'react';
+import './BetsInProgress.css';
+import { BetsContext } from '../App';
 
 const BetsInProgress = ({ bets }) => {
-    console.log("Paris en cours: ", bets.filter(bet => !bet.isCompleted)); // Debug pour voir les données filtrées
+    const { removeBet } = useContext(BetsContext);
 
     return (
         <div>
@@ -13,6 +14,7 @@ const BetsInProgress = ({ bets }) => {
                         <p>Participants: {bet.participants}</p>
                         <p>Enjeu: {bet.stake}</p>
                         <p>Durée restante: {bet.duration} jours</p>
+                        <button onClick={() => removeBet(index)} style={{ color: 'red', marginLeft: '10px' }}>✖</button>
                     </li>
                 ))}
             </ul>

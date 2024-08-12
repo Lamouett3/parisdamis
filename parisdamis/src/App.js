@@ -7,7 +7,7 @@ import BetsInProgress from './components/BetsInProgress';
 import CompletedBets from './components/CompletedBets';
 import './App.css';
 
-export const BetsContext = createContext(null);  // Création du contexte
+export const BetsContext = createContext(null);
 
 function App() {
     const [bets, setBets] = useState([]);
@@ -16,8 +16,14 @@ function App() {
         setBets(currentBets => [...currentBets, newBet]);
     };
 
+    const removeBet = (index) => {
+        if (window.confirm("Voulez-vous vraiment annuler ce pari?")) {
+            setBets(currentBets => currentBets.filter((_, i) => i !== index));
+        }
+    };
+
     return (
-        <BetsContext.Provider value={{ addBet }}>  {/* Fournir `addBet` à travers le contexte */}
+        <BetsContext.Provider value={{ addBet, removeBet }}>
             <div className="App">
                 <Header />
                 <Main />
