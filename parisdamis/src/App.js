@@ -13,7 +13,11 @@ function App() {
     const [bets, setBets] = useState([]);
 
     const addBet = (newBet) => {
-        setBets(currentBets => [...currentBets, newBet]);
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + parseInt(newBet.duration));
+        const betWithEndDate = { ...newBet, endDate: endDate.toISOString(), isCompleted: false };
+
+        setBets(currentBets => [...currentBets, betWithEndDate]);
     };
 
     const removeBet = (index) => {
