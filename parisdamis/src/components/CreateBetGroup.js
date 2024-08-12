@@ -1,39 +1,45 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
+import { BetsContext } from '../App';  // Supposons que vous avez créé un contexte pour partager `setBets`
 
 const CreateBetGroup = () => {
-    const [betDetails, setBetDetails] = useState({
+    const { addBet } = useContext(BetsContext);  // Utiliser le contexte pour accéder à `addBet`
+    const [newBet, setNewBet] = useState({
         participants: '',
         stake: '',
-        duration: ''
+        duration: '',
+        isCompleted: false
     });
 
     const handleChange = (e) => {
-        setBetDetails({...betDetails, [e.target.name]: e.target.value});
+        setNewBet({ ...newBet, [e.target.name]: e.target.value });
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Bet Details:", betDetails);
-        // Ici, vous pourriez intégrer une logique pour enregistrer ces détails dans une base de données
+        if(newBet.participants && newBet.stake && newBet.duration) {
+            addBet(newBet);
+            setNewBet({ participants: '', stake: '', duration: '', isCompleted: false });  // Réinitialiser le formulaire
+        } else {
+            alert("Please fill all fields.");
+        }
     };
 
     return (
         <div>
-            <h2>Créer un Groupe de Paris</h2>
             <form onSubmit={handleSubmit}>
                 <label>
                     Participants:
-                    <input type="text" name="participants" value={betDetails.participants} onChange={handleChange} placeholder="Noms séparés par une virgule" />
+                    <input type="text" name="participants" value={newBet.participants} onChange={handleChange} placeholder="Participants" />
                 </label>
                 <label>
-                    Enjeu:
-                    <input type="text" name="stake" value={betDetails.stake} onChange={handleChange} placeholder="Montant de l'enjeu" />
+                    Stake:
+                    <input type="text" name="stake" value={newBet.stake} onChange={handleChange} placeholder="Stake amount" />
                 </label>
                 <label>
-                    Durée (jours):
-                    <input type="number" name="duration" value={betDetails.duration} onChange={handleChange} />
+                    Duration (days):
+                    <input type="number" name="duration" value={newBet.duration} onChange={handleChange} placeholder="Duration in days" />
                 </label>
-                <button type="submit">Créer le Pari</button>
+                <button type="submit">Add Bet</button>
             </form>
         </div>
     );
