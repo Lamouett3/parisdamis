@@ -11,7 +11,7 @@ const Main = () => {
             <section id="features">
                 <h2>Fonctionnalités</h2>
                 <ul>
-                    <li>Créez des groupes de paris</li>
+                    <li><a href="#createBetGroup">Créez des groupes de paris</a></li>
                     <li>Suivez les scores en temps réel</li>
                     <li>Discutez avec vos amis</li>
                     <li>Visualisez les statistiques et les classements</li>
