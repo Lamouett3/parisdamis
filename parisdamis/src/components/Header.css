@@ -1,22 +1,53 @@
 .header {
-    background-color: #333;
+    background-color: #007bff;
+    /* Bleu vif pour capter l'attention */
     color: white;
-    padding: 10px 20px;
+    /* Contraste élevé pour une bonne lisibilité */
+    padding: 15px 20px;
+    /* Espace interne pour éviter que le contenu ne soit trop collé aux bords */
     text-align: center;
+    /* Centrage du texte pour un look équilibré */
     font-size: 24px;
+    /* Taille de police accrue pour mettre en évidence l'en-tête */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Ombre subtile pour un effet de séparation avec le contenu en dessous */
 }
 
-nav ul {
+.header nav {
+    display: block;
+    /* S'assure que la navigation prend toute la largeur */
+    margin-top: 10px;
+    /* Espacement après le titre principal */
+}
+
+.header nav ul {
+    list-style-type: none;
+    /* Enlève les puces pour une apparence plus nette */
     padding: 0;
+    /* Enlève le padding par défaut pour un alignement correct */
     text-align: center;
+    /* Centrage des éléments de navigation */
 }
 
-nav ul li {
+.header nav ul li {
     display: inline;
+    /* Affichage en ligne pour une barre de navigation horizontale */
     margin-right: 20px;
+    /* Espacement entre les éléments de navigation */
 }
 
-nav ul li a {
-    color: #333;
+.header nav ul li a {
+    color: white;
+    /* Assure que les liens sont bien visibles */
     text-decoration: none;
+    /* Enlève le soulignement par défaut des liens */
+    font-weight: bold;
+    /* Rend les liens plus marquants */
+    transition: color 0.3s;
+    /* Animation douce pour le survol */
+}
+
+.header nav ul li a:hover {
+    color: #ffd700;
+    /* Changement de couleur au survol pour indiquer l'interactivité */
 }

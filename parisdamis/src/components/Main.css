@@ -1,28 +1,78 @@
 .main {
-    flex: 1;
     padding: 20px;
+    margin: auto;
+    max-width: 960px;
+    /* Largeur maximale pour la lisibilité sur de grands écrans */
+    background-color: #fff;
+    /* Arrière-plan blanc pour la clarté */
+    border-radius: 8px;
+    /* Bords arrondis pour un look moderne */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Ombre discrète pour un effet de profondeur */
+    margin-top: 20px;
+    /* Espace au-dessus de la section principale */
+    margin-bottom: 20px;
+    /* Espace sous la section principale */
 }
 
-.main section {
-    margin-bottom: 40px;
-}
-
+/* Amélioration de la lisibilité et de la structure du contenu */
 .main h2 {
-    color: #282c34;
+    color: #333;
+    /* Couleur foncée pour les titres pour un bon contraste */
+    padding-bottom: 10px;
+    /* Espacement sous les titres */
+    border-bottom: 1px solid #eaeaea;
+    /* Ligne subtile sous les titres pour la séparation */
+    margin-bottom: 20px;
+    /* Espace après les titres */
 }
 
-.main p, .main ul {
-    color: #444;
+.main p, .main li {
+    color: #666;
+    /* Couleur plus douce pour le texte pour réduire la fatigue visuelle */
+    line-height: 1.6;
+    /* Hauteur de ligne pour améliorer la lisibilité */
 }
 
 .main ul {
-    list-style: none;
-    padding: 0;
+    padding-left: 20px;
+    /* Espace pour les listes */
 }
 
-.main ul li {
-    background: #f4f4f4;
-    margin: 10px 0;
-    padding: 10px;
-    border-radius: 5px;
+/* Styles spécifiques pour les formulaires et boutons dans main */
+.main input[type="text"], .main input[type="number"], .main select {
+    width: 90%;
+    /* Largeur adaptée pour les champs de saisie */
+    padding: 8px;
+    /* Padding pour rendre les champs de saisie plus confortables */
+    border: 1px solid #ccc;
+    /* Bordure discrète */
+    border-radius: 4px;
+    /* Bords légèrement arrondis pour les champs de saisie */
+    margin-top: 5px;
+    /* Espace au-dessus de chaque champ */
+    margin-bottom: 15px;
+    /* Espace sous chaque champ */
+}
+
+.main button {
+    background-color: #007bff;
+    /* Bleu vif pour les boutons */
+    color: white;
+    /* Texte blanc pour le contraste */
+    padding: 10px 15px;
+    /* Padding pour des boutons plus grands et plus faciles à cliquer */
+    border: none;
+    /* Aucune bordure pour un look moderne */
+    border-radius: 4px;
+    /* Bords arrondis pour les boutons */
+    cursor: pointer;
+    /* Curseur pointeur pour indiquer la possibilité de cliquer */
+    transition: background-color 0.3s;
+    /* Transition pour un effet au survol */
+}
+
+.main button:hover {
+    background-color: #0056b3;
+    /* Changement de couleur au survol pour une meilleure interactivité */
 }

@@ -1,15 +1,15 @@
 import React from 'react';
-import './Header.css';
+import './Header.css'; // Assurez-vous d'inclure le CSS approprié
 
 const Header = () => {
     return (
         <header className="header">
-            <h1>Paris d' Amis</h1>
+            <h1>Paris Entre Amis</h1>
             <nav>
                 <ul>
-                    <li><a href="#about">À propos</a></li>
-                    <li><a href="#features">Fonctionnalités</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#create">Créer un Pari</a></li>
+                    <li><a href="#in-progress">Paris en Cours</a></li>
+                    <li><a href="#completed">Paris Terminés</a></li>
                 </ul>
             </nav>
         </header>
