@@ -1,32 +1,16 @@
-.bets-in-progress ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-.bets-in-progress li {
-    background-color: #f4f4f4;
-    margin: 8px 0;
-    padding: 10px;
-    border-radius: 5px;
-    position: relative;
-    /* Pour positionner correctement le bouton de suppression */
-}
-
-.bets-in-progress li button {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: none;
-    border: none;
-    color: red;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.bets-in-progress, .completed-bets {
-    margin: 20px;
-    background: white;
+.bets-in-progress-container {
+    background-color: #f8f8f8;
+    /* Fond légèrement gris pour distinguer de la section de création */
+    border: 1px solid #cccccc;
+    /* Bordure un peu plus prononcée */
+    border-radius: 8px;
+    /* Bords arrondis */
     padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Padding interne */
+    margin: 20px auto;
+    /* Marge pour l'espacement externe */
+    width: 80%;
+    /* Largeur standard pour l'alignement avec la section de création */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    /* Ombre pour le relief */
 }

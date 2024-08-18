@@ -1,10 +1,16 @@
-.create-bet-group {
-    background: white;
+.create-bet-container {
+    background-color: #ffffff;
+    /* Fond blanc pour contraster avec un arrière-plan plus clair ou plus foncé */
+    border: 1px solid #dedede;
+    /* Bordure légère pour délimiter le conteneur */
+    border-radius: 8px;
+    /* Bords arrondis pour un look moderne */
     padding: 20px;
-    margin-top: 20px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Padding pour un espace intérieur confortable */
+    margin: 20px auto;
+    /* Marges pour centrer le conteneur et donner de l'espace autour */
     width: 80%;
-    margin-left: auto;
-    margin-right: auto;
+    /* Largeur pour une bonne lisibilité sur tous les appareils */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    /* Ombre subtile pour un effet de profondeur */
 }

@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { BetsContext } from '../App';
-import './BetsInProgress.css';
+import './BetsInProgress.css'; // Assurez-vous d'inclure le fichier CSS correspondant
 
 const BetsInProgress = ({ bets }) => {
     const { removeBet } = useContext(BetsContext);
@@ -37,12 +37,12 @@ const BetsInProgress = ({ bets }) => {
     }, [bets]);
 
     return (
-        <div>
+        <div className="bets-in-progress-container">
             <h2>Paris en Cours</h2>
             <ul>
                 {bets.filter(bet => !bet.isCompleted).map((bet, index) => (
                     <li key={index}>
-                        <p>Participants: {bet.participants}</p>
+                        <p>Participants: {bet.participants.join(", ")}</p>
                         <p>Enjeu: {bet.stake}</p>
                         <p>Temps restant: {timeLeft[index] ? `${timeLeft[index].days}d ${timeLeft[index].hours}h ${timeLeft[index].minutes}m ${timeLeft[index].seconds}s` : "Calculating..."}</p>
                         <button onClick={() => removeBet(index)} style={{ color: 'red', marginLeft: '10px' }}>✖ Annuler</button>

@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { BetsContext } from '../App';
+import './CreateBetGroup.css'; // Assurez-vous d'inclure le CSS approprié
 
 const CreateBetGroup = () => {
     const { addBet } = useContext(BetsContext);
@@ -38,7 +39,7 @@ const CreateBetGroup = () => {
     };
 
     return (
-        <div>
+        <div className="create-bet-container">
             <h3>Create a New Bet Group</h3>
             <form onSubmit={handleSubmit}>
                 <div>
@@ -48,22 +49,38 @@ const CreateBetGroup = () => {
                             type="text"
                             value={participantName}
                             onChange={(e) => setParticipantName(e.target.value)}
+                            placeholder="Enter participant name"
                         />
                         <button type="button" onClick={handleAddParticipant}>Add Participant</button>
                     </label>
                 </div>
                 <div>
-                    {newBet.participants.map((name, index) => (
-                        <div key={index}>{name}</div>
-                    ))}
+                    <p>Participants:</p>
+                    <ul>
+                        {newBet.participants.map((name, index) => (
+                            <li key={index}>{name}</li>
+                        ))}
+                    </ul>
                 </div>
                 <label>
                     Stake:
-                    <input type="text" name="stake" value={newBet.stake} onChange={handleChange} />
+                    <input
+                        type="text"
+                        name="stake"
+                        value={newBet.stake}
+                        onChange={handleChange}
+                        placeholder="Stake amount"
+                    />
                 </label>
                 <label>
                     Duration (days):
-                    <input type="number" name="duration" value={newBet.duration} onChange={handleChange} />
+                    <input
+                        type="number"
+                        name="duration"
+                        value={newBet.duration}
+                        onChange={handleChange}
+                        placeholder="Duration in days"
+                    />
                 </label>
                 <button type="submit">Create Bet</button>
             </form>
