@@ -4,32 +4,59 @@ import { BetsContext } from '../App';
 const CreateBetGroup = () => {
     const { addBet } = useContext(BetsContext);
     const [newBet, setNewBet] = useState({
-        participants: '',
+        participants: [],
         stake: '',
         duration: '',
     });
+    const [participantName, setParticipantName] = useState('');
+
+    const handleAddParticipant = () => {
+        if (participantName && !newBet.participants.includes(participantName)) {
+            setNewBet({
+                ...newBet,
+                participants: [...newBet.participants, participantName]
+            });
+            setParticipantName(''); // Clear the input after adding
+        } else {
+            alert("Please enter a unique participant name.");
+        }
+    };
 
     const handleChange = (e) => {
-        setNewBet({ ...newBet, [e.target.name]: e.target.value });
+        const { name, value } = e.target;
+        setNewBet({ ...newBet, [name]: value });
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if(newBet.participants && newBet.stake && newBet.duration) {
-            addBet(newBet);
-            setNewBet({ participants: '', stake: '', duration: '' });
+        if(newBet.participants.length > 0 && newBet.stake && newBet.duration) {
+            addBet({...newBet, isCompleted: false});
+            setNewBet({ participants: [], stake: '', duration: '' }); // Reset the form
         } else {
-            alert("Please fill all fields.");
+            alert("Please fill in all fields and add at least one participant.");
         }
     };
 
     return (
         <div>
+            <h3>Create a New Bet Group</h3>
             <form onSubmit={handleSubmit}>
-                <label>
-                    Participants:
-                    <input type="text" name="participants" value={newBet.participants} onChange={handleChange} />
-                </label>
+                <div>
+                    <label>
+                        Participant Name:
+                        <input
+                            type="text"
+                            value={participantName}
+                            onChange={(e) => setParticipantName(e.target.value)}
+                        />
+                        <button type="button" onClick={handleAddParticipant}>Add Participant</button>
+                    </label>
+                </div>
+                <div>
+                    {newBet.participants.map((name, index) => (
+                        <div key={index}>{name}</div>
+                    ))}
+                </div>
                 <label>
                     Stake:
                     <input type="text" name="stake" value={newBet.stake} onChange={handleChange} />
@@ -38,7 +65,7 @@ const CreateBetGroup = () => {
                     Duration (days):
                     <input type="number" name="duration" value={newBet.duration} onChange={handleChange} />
                 </label>
-                <button type="submit">Add Bet</button>
+                <button type="submit">Create Bet</button>
             </form>
         </div>
     );
