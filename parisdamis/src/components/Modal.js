@@ -1,10 +1,10 @@
 import React from 'react';
-import './Modal.css'; // Assurez-vous de créer et styliser ce fichier
+import './Modal.css'; // Assurez-vous que le CSS du modal est bien configuré
 
 const Modal = ({ closeModal, title, children }) => {
     return (
         <div className="modal-backdrop">
-            <div className="modal">
+            <div className="modal-content">
                 <h2>{title}</h2>
                 {children}
                 <button onClick={closeModal}>Fermer</button>

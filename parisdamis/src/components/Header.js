@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import './Header.css'; // Assurez-vous que le CSS est correctement relié
-import Modal from './Modal'; // Assurez-vous que le composant Modal est disponible
+import './Header.css';
+import Modal from './Modal';  // Assurez-vous que le composant Modal est bien configuré
+import SignUpForm from './SignUpForm'; // Importez votre composant SignUpForm
 
 const Header = () => {
     const [showSignUpModal, setShowSignUpModal] = useState(false);
@@ -23,8 +24,16 @@ const Header = () => {
                     <li><a href="#completed">Paris Terminés</a></li>
                 </ul>
             </nav>
-            {showSignUpModal && <Modal closeModal={toggleSignUpModal} title="Créer un compte"> {/* Contenu du modal ici */}</Modal>}
-            {showLoginModal && <Modal closeModal={toggleLoginModal} title="Se connecter"> {/* Contenu du modal ici */}</Modal>}
+            {showSignUpModal && (
+                <Modal closeModal={toggleSignUpModal} title="Créer un compte">
+                    <SignUpForm />
+                </Modal>
+            )}
+            {showLoginModal && (
+                <Modal closeModal={toggleLoginModal} title="Se connecter">
+                    {/* Intégrez votre formulaire de connexion ici */}
+                </Modal>
+            )}
         </header>
     );
 };
