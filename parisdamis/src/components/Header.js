@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import './Header.css';
-import Modal from './Modal';  // Assurez-vous que le composant Modal est bien configuré
+import Modal from './Modal'; // Assurez-vous que le composant Modal est bien configuré
 import SignUpForm from './SignUpForm'; // Importez votre composant SignUpForm
+import Login from './Login'; // Importez votre composant Login
 
 const Header = () => {
     const [showSignUpModal, setShowSignUpModal] = useState(false);
@@ -31,7 +32,7 @@ const Header = () => {
             )}
             {showLoginModal && (
                 <Modal closeModal={toggleLoginModal} title="Se connecter">
-                    {/* Intégrez votre formulaire de connexion ici */}
+                    <Login />
                 </Modal>
             )}
         </header>
