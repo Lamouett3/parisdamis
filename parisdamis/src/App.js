@@ -1,25 +1,17 @@
-import React, { useState, createContext, useEffect } from 'react';
-import Header from './components/Header';
-import Main from './components/Main';
-import Footer from './components/Footer';
+import React, { useState, createContext } from 'react';
 import CreateBetGroup from './components/CreateBetGroup';
 import BetsInProgress from './components/BetsInProgress';
-import CompletedBets from './components/CompletedBets';
 import './App.css';
 
 export const BetsContext = createContext(null);
 
 function App() {
-    // Charger l'état initial à partir de localStorage ou initialiser à vide si rien n'est trouvé
-    const [bets, setBets] = useState(() => {
-        const savedBets = localStorage.getItem('bets');
-        return savedBets ? JSON.parse(savedBets) : [];
-    });
+    const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
+    const [bets, setBets] = useState([]);
 
-    useEffect(() => {
-        // Sauvegarder les paris dans localStorage à chaque mise à jour de `bets`
-        localStorage.setItem('bets', JSON.stringify(bets));
-    }, [bets]);
+    const handleLogin = () => {
+        setIsUserLoggedIn(true);
+    };
 
     const addBet = (newBet) => {
         const endDate = new Date();
@@ -35,16 +27,51 @@ function App() {
     };
 
     return (
-        <BetsContext.Provider value={{ addBet, removeBet }}>
+        <BetsContext.Provider value={{ bets, addBet, removeBet }}>
             <div className="App">
-                <Header />
-                <Main />
-                <CreateBetGroup />
-                <BetsInProgress bets={bets} />
-                <CompletedBets bets={bets} />
-                <Footer />
+                {!isUserLoggedIn ? (
+                    <div className="login-container">
+                        <h2>Connexion</h2>
+                        <LoginForm onLogin={handleLogin} />
+                        <p>
+                            <button onClick={() => alert('Créer un compte non implémenté')}>
+                                Créer un compte
+                            </button>
+                        </p>
+                    </div>
+                ) : (
+                    <div className="betting-section">
+                        <CreateBetGroup />
+                        <BetsInProgress />
+                    </div>
+                )}
             </div>
         </BetsContext.Provider>
+    );
+}
+
+function LoginForm({ onLogin }) {
+    const [email, setEmail] = useState('');
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        if (email) {
+            onLogin();
+        }
+    };
+
+    return (
+        <form onSubmit={handleSubmit} className="login-form">
+            <label htmlFor="email">Adresse mail :</label>
+            <input
+                type="email"
+                id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+            />
+            <button type="submit">Se connecter</button>
+        </form>
     );
 }
 

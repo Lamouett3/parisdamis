@@ -6,11 +6,8 @@
     border-radius: 8px;
     /* Bords arrondis */
     padding: 20px;
-    /* Padding interne */
-    margin: 20px auto;
-    /* Marge pour l'espacement externe */
-    width: 80%;
-    /* Largeur standard pour l'alignement avec la section de création */
+    margin: auto;
+    max-width: 960px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
     /* Ombre pour le relief */
 }
