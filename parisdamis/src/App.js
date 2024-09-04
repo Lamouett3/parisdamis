@@ -15,6 +15,10 @@ function App() {
         setIsUserLoggedIn(true);
     };
 
+    const handleLogout = () => {
+        setIsUserLoggedIn(false); // Déconnexion
+    };
+
     // Fonction pour ajouter un pari
     const addBet = (newBet) => {
         const endDate = new Date();
@@ -59,7 +63,7 @@ function App() {
                         path="/home"
                         element={
                             isUserLoggedIn ? (
-                                <Home />
+                                <Home onLogout={handleLogout} />  // Passer la fonction de déconnexion ici
                             ) : (
                                 <Navigate to="/" />
                             )
