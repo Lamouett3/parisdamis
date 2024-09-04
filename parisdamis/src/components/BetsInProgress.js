@@ -1,9 +1,6 @@
-import React, { useContext } from 'react';
-import { BetsContext } from '../App';
+import React from 'react';
 
-function BetsInProgress() {
-    const { bets } = useContext(BetsContext);
-
+function BetsInProgress({ bets }) {
     return (
         <div>
             <h3>Paris en Cours</h3>

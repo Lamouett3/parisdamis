@@ -1,9 +1,11 @@
 import React, { useState, createContext } from 'react';
-import CreateBetGroup from './components/CreateBetGroup';
-import BetsInProgress from './components/BetsInProgress';
+import { BrowserRouter as Router, Route, Routes, Navigate, Link } from 'react-router-dom'; // Retrait de useNavigate ici
+import LoginForm from './components/Login';
+import SignUpForm from './components/SignUpForm'; // Utilisation de SignUpForm
+import Home from './pages/Home';
 import './App.css';
 
-export const BetsContext = createContext(null);
+export const BetsContext = createContext();
 
 function App() {
     const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
@@ -13,6 +15,7 @@ function App() {
         setIsUserLoggedIn(true);
     };
 
+    // Fonction pour ajouter un pari
     const addBet = (newBet) => {
         const endDate = new Date();
         endDate.setDate(endDate.getDate() + parseInt(newBet.duration));
@@ -20,6 +23,7 @@ function App() {
         setBets(currentBets => [...currentBets, betWithEndDate]);
     };
 
+    // Fonction pour supprimer un pari
     const removeBet = (index) => {
         if (window.confirm("Voulez-vous vraiment annuler ce pari?")) {
             setBets(currentBets => currentBets.filter((_, i) => i !== index));
@@ -28,50 +32,44 @@ function App() {
 
     return (
         <BetsContext.Provider value={{ bets, addBet, removeBet }}>
-            <div className="App">
-                {!isUserLoggedIn ? (
-                    <div className="login-container">
-                        <h2>Connexion</h2>
-                        <LoginForm onLogin={handleLogin} />
-                        <p>
-                            <button onClick={() => alert('Créer un compte non implémenté')}>
-                                Créer un compte
-                            </button>
-                        </p>
-                    </div>
-                ) : (
-                    <div className="betting-section">
-                        <CreateBetGroup />
-                        <BetsInProgress />
-                    </div>
-                )}
-            </div>
+            <Router>
+                <Routes>
+                    {/* Route pour la page de connexion */}
+                    <Route
+                        path="/"
+                        element={
+                            isUserLoggedIn ? (
+                                <Navigate to="/home" />
+                            ) : (
+                                <div className="login-container">
+                                    <h2>Connexion</h2>
+                                    <LoginForm onLogin={handleLogin} />
+                                    <p>
+                                        {/* Utilisation de Link pour rediriger vers la page d'inscription */}
+                                        <Link to="/signup">
+                                            <button>Créer un compte</button>
+                                        </Link>
+                                    </p>
+                                </div>
+                            )
+                        }
+                    />
+                    {/* Route pour la page d'accueil après connexion */}
+                    <Route
+                        path="/home"
+                        element={
+                            isUserLoggedIn ? (
+                                <Home />
+                            ) : (
+                                <Navigate to="/" />
+                            )
+                        }
+                    />
+                    {/* Route pour le formulaire de création de compte */}
+                    <Route path="/signup" element={<SignUpForm />} />
+                </Routes>
+            </Router>
         </BetsContext.Provider>
-    );
-}
-
-function LoginForm({ onLogin }) {
-    const [email, setEmail] = useState('');
-
-    const handleSubmit = (event) => {
-        event.preventDefault();
-        if (email) {
-            onLogin();
-        }
-    };
-
-    return (
-        <form onSubmit={handleSubmit} className="login-form">
-            <label htmlFor="email">Adresse mail :</label>
-            <input
-                type="email"
-                id="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-            />
-            <button type="submit">Se connecter</button>
-        </form>
     );
 }
 
