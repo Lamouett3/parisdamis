@@ -41,7 +41,9 @@ function BetsInProgress({ bets, removeBet }) {
         if (participants.length === 2) {
             return `${participants[0]} a parié contre ${participants[1]}`;
         } else if (participants.length > 2) {
-            return `${participants[0]} a parié contre ${participants.slice(1).join(', ')}`;
+            // Formater pour afficher 'a, b, et c ont un pari en cours'
+            const lastParticipant = participants.pop();
+            return `${participants.join(', ')} et ${lastParticipant} ont un pari en cours`;
         }
         return participants[0] || 'Participants non définis';
     };
@@ -51,7 +53,8 @@ function BetsInProgress({ bets, removeBet }) {
             <h3>Paris en Cours</h3>
             {bets.map((bet, index) => (
                 <div key={index}>
-                    <p>{formatParticipants(bet.participants)} - {bet.stake}</p>
+                    <p>{formatParticipants([...bet.participants])} - {bet.stake}</p>
+                    <p>Objet du pari : {bet.betItem}</p> {/* Affichage de l'objet du pari */}
                     <p>Temps restant : {timers[index] || 'Calcul en cours...'}</p>
                     <button onClick={() => removeBet(index)}>Clôturer</button> {/* Bouton Clôturer */}
                 </div>

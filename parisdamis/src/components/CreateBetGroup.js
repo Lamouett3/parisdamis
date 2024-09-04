@@ -6,6 +6,7 @@ function CreateBetGroup({ addBet }) {
         stake: '',
         duration: 0,
         durationType: 'days',
+        betItem: '',  // Nouveau champ pour l'objet du pari
     });
 
     const [newParticipant, setNewParticipant] = useState('');  // Pour gérer la saisie du nouveau participant
@@ -60,6 +61,7 @@ function CreateBetGroup({ addBet }) {
             stake: '',
             duration: 0,
             durationType: 'days',
+            betItem: '',  // Réinitialisation du nouvel objet du pari
         });
         setNewParticipant('');  // Réinitialiser le champ de saisie des participants
     };
@@ -92,6 +94,14 @@ function CreateBetGroup({ addBet }) {
                 value={betDetails.stake}
                 onChange={handleChange}
                 placeholder="Mise"
+            />
+
+            {/* Saisie de l'objet du pari */}
+            <input
+                name="betItem"
+                value={betDetails.betItem}
+                onChange={handleChange}
+                placeholder="Objet du pari (ex : une pizza)"
             />
 
             {/* Saisie de la durée */}
