@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import './BetsInProgress.css';
 
 function BetsInProgress({ bets, removeBet }) {
     const [timers, setTimers] = useState({});
@@ -41,7 +42,6 @@ function BetsInProgress({ bets, removeBet }) {
         if (participants.length === 2) {
             return `${participants[0]} a parié contre ${participants[1]}`;
         } else if (participants.length > 2) {
-            // Formater pour afficher 'a, b, et c ont un pari en cours'
             const lastParticipant = participants.pop();
             return `${participants.join(', ')} et ${lastParticipant} ont un pari en cours`;
         }
@@ -49,14 +49,15 @@ function BetsInProgress({ bets, removeBet }) {
     };
 
     return (
-        <div>
+        <div className="bets-in-progress">
             <h3>Paris en Cours</h3>
             {bets.map((bet, index) => (
-                <div key={index}>
-                    <p>{formatParticipants([...bet.participants])} - {bet.stake}</p>
-                    <p>Objet du pari : {bet.betItem}</p> {/* Affichage de l'objet du pari */}
-                    <p>Temps restant : {timers[index] || 'Calcul en cours...'}</p>
-                    <button onClick={() => removeBet(index)}>Clôturer</button> {/* Bouton Clôturer */}
+                <div key={index} className="bet-card">
+                    <p className="bet-participants">{formatParticipants([...bet.participants])}</p>
+                    <p className="bet-item">Objet du pari : {bet.betItem}</p> {/* Affichage de l'objet du pari */}
+                    <p className="bet-stake">Mise : {bet.stake} €</p> {/* Affichage de la mise en euros */}
+                    <p className="bet-timer">Temps restant : {timers[index] || 'Calcul en cours...'}</p>
+                    <button className="bet-close-btn" onClick={() => removeBet(index)}>Clôturer</button>
                 </div>
             ))}
         </div>

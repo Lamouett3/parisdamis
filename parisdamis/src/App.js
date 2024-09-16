@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, Link } from 'react-ro
 import LoginForm from './components/Login';
 import SignUpForm from './components/SignUpForm';
 import Home from './pages/Home';
+import Presentation from './components/Presentation'; // Importation du composant Presentation
 import './App.css';
 
 // Création du contexte pour les paris, qui permettra de partager les informations entre plusieurs composants
@@ -62,8 +63,10 @@ function App() {
                             isUserLoggedIn ? (
                                 <Navigate to="/home" />
                             ) : (
-                                // Sinon, afficher le formulaire de connexion
+                                // Sinon, afficher la présentation et le formulaire de connexion
                                 <div className="login-container">
+                                    {/* Composant de présentation */}
+                                    <Presentation />
                                     <h2>Connexion</h2>
                                     {/* Passez handleLogin pour gérer la connexion et définir l'utilisateur */}
                                     <LoginForm onLogin={handleLogin} />

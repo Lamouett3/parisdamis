@@ -99,3 +99,8 @@ li {
 .signup-container {
   transition: filter 0.3s ease;
 }
+
+.login-form {
+  width: 40%;
+  margin: auto;
+}

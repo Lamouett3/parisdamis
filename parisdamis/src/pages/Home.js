@@ -1,15 +1,20 @@
 import React, { useContext } from 'react';
-import CreateBetGroup from '../components/CreateBetGroup'; // Assurez-vous que le chemin est correct
-import BetsInProgress from '../components/BetsInProgress'; // Assurez-vous que le chemin est correct
-import { BetsContext } from '../App'; // Si le contexte est dans App.js
+import './Home.css';
+import CreateBetGroup from '../components/CreateBetGroup'; 
+import BetsInProgress from '../components/BetsInProgress'; 
+import SocialButton from '../components/SocialButton';  // Importer le composant SocialButton
+import { BetsContext } from '../App'; 
 
-function Home({ onLogout }) {  // Ajout de la fonction onLogout
+function Home({ onLogout, currentUser, onAddUser }) {
     const { bets, addBet, removeBet } = useContext(BetsContext);
 
     return (
         <div className="home-container">
             <h1>Bienvenue sur la page d'accueil</h1>
-            <button onClick={onLogout}>Déconnexion</button> {/* Bouton de déconnexion */}
+            
+            {/* Intégrer le bouton social */}
+            <SocialButton currentUser={currentUser} onLogout={onLogout} onAddUser={onAddUser} />
+            
             <CreateBetGroup addBet={addBet} />
             <BetsInProgress bets={bets} removeBet={removeBet} />
         </div>

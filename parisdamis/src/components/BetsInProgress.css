@@ -1,13 +1,62 @@
-.bets-in-progress-container {
-    background-color: #f8f8f8;
-    /* Fond légèrement gris pour distinguer de la section de création */
-    border: 1px solid #cccccc;
-    /* Bordure un peu plus prononcée */
-    border-radius: 8px;
-    /* Bords arrondis */
+.bets-in-progress {
     padding: 20px;
-    margin: auto;
-    max-width: 960px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-    /* Ombre pour le relief */
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    max-width: 90%;
+    margin: 0 auto;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bets-in-progress h3 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.bet-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.05);
+}
+
+.bet-card p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.bet-participants {
+    font-weight: bold;
+    color: #007BFF;
+}
+
+.bet-item {
+    font-style: italic;
+}
+
+.bet-stake {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.bet-timer {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.bet-close-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.bet-close-btn:hover {
+    background-color: #c82333;
 }

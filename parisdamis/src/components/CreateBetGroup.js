@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './CreateBetGroup.css';
 
 function CreateBetGroup({ addBet }) {
     const [betDetails, setBetDetails] = useState({
@@ -13,10 +14,17 @@ function CreateBetGroup({ addBet }) {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setBetDetails({
-            ...betDetails,
-            [name]: value,
-        });
+        if (name === 'stake') {
+            setBetDetails({
+                ...betDetails,
+                [name]: value ? parseFloat(value) : '',
+            });
+        } else {
+            setBetDetails({
+                ...betDetails,
+                [name]: value,
+            });
+        }
     };
 
     const handleParticipantChange = (e) => {
@@ -24,12 +32,12 @@ function CreateBetGroup({ addBet }) {
     };
 
     const handleAddParticipant = () => {
-        if (newParticipant.trim() !== '') {  // Vérifier que le champ n'est pas vide
+        if (newParticipant.trim() !== '') {
             setBetDetails({
                 ...betDetails,
                 participants: [...betDetails.participants, newParticipant],
             });
-            setNewParticipant('');  // Réinitialiser le champ de saisie après l'ajout
+            setNewParticipant(''); 
         }
     };
 
@@ -41,90 +49,100 @@ function CreateBetGroup({ addBet }) {
             return;
         }
 
-        // Calcul de la date de fin en fonction de la durée et du type
         const now = new Date();
         let endDate;
         if (betDetails.durationType === 'days') {
-            endDate = new Date(now.getTime() + betDetails.duration * 24 * 60 * 60 * 1000);  // Ajout de jours
+            endDate = new Date(now.getTime() + betDetails.duration * 24 * 60 * 60 * 1000); 
         } else if (betDetails.durationType === 'hours') {
-            endDate = new Date(now.getTime() + betDetails.duration * 60 * 60 * 1000);  // Ajout d'heures
+            endDate = new Date(now.getTime() + betDetails.duration * 60 * 60 * 1000);  
         } else if (betDetails.durationType === 'minutes') {
-            endDate = new Date(now.getTime() + betDetails.duration * 60 * 1000);  // Ajout de minutes
+            endDate = new Date(now.getTime() + betDetails.duration * 60 * 1000);  
         }
 
-        // Appeler addBet avec les détails du pari et la date de fin
         addBet({ ...betDetails, endDate: endDate.toISOString() });
 
-        // Réinitialiser le formulaire après la création du pari
         setBetDetails({
             participants: [],
             stake: '',
             duration: 0,
             durationType: 'days',
-            betItem: '',  // Réinitialisation du nouvel objet du pari
+            betItem: '',  
         });
-        setNewParticipant('');  // Réinitialiser le champ de saisie des participants
+        setNewParticipant('');
+    };
+
+    const formatParticipants = () => {
+        return betDetails.participants.join(' vs ');
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="create-bet-group">
             <h3>Créer un Paris</h3>
 
             {/* Ajouter un participant */}
-            <input
-                name="newParticipant"
-                value={newParticipant}
-                onChange={handleParticipantChange}
-                placeholder="Ajouter un participant"
-            />
-            <button type="button" onClick={handleAddParticipant}>
-                Ajouter un participant
-            </button>
+            <div className="input-group">
+                <input
+                    name="newParticipant"
+                    value={newParticipant}
+                    onChange={handleParticipantChange}
+                    placeholder="Ajouter un participant"
+                />
+                <button type="button" onClick={handleAddParticipant}>
+                    Ajouter
+                </button>
+            </div>
 
-            {/* Afficher les participants ajoutés */}
-            <ul>
-                {betDetails.participants.map((participant, index) => (
-                    <li key={index}>{participant}</li>
-                ))}
-            </ul>
+            {/* Afficher les participants ajoutés avec 'vs' */}
+            {betDetails.participants.length > 0 && (
+                <p className="participants-vs">{formatParticipants()}</p>
+            )}
 
             {/* Saisie de la mise */}
-            <input
-                name="stake"
-                value={betDetails.stake}
-                onChange={handleChange}
-                placeholder="Mise"
-            />
+            <div className="input-group">
+                <input
+                    name="stake"
+                    value={betDetails.stake}
+                    onChange={handleChange}
+                    placeholder="Mise (en euros)"
+                    type="number"
+                    min="0"  
+                />
+                {betDetails.stake && <span>{betDetails.stake} €</span>}
+            </div>
 
             {/* Saisie de l'objet du pari */}
-            <input
-                name="betItem"
-                value={betDetails.betItem}
-                onChange={handleChange}
-                placeholder="Objet du pari (ex : une pizza)"
-            />
+            <div className="input-group">
+                <input
+                    name="betItem"
+                    value={betDetails.betItem}
+                    onChange={handleChange}
+                    placeholder="Objet du pari (ex : une pizza)"
+                />
+            </div>
 
             {/* Saisie de la durée */}
-            <input
-                name="duration"
-                value={betDetails.duration}
-                onChange={handleChange}
-                placeholder="Durée"
-                type="number"
-                min="1"
-            />
-            <select
-                name="durationType"
-                value={betDetails.durationType}
-                onChange={handleChange}
-            >
-                <option value="days">Jours</option>
-                <option value="hours">Heures</option>
-                <option value="minutes">Minutes</option>
-            </select>
+            <div className="input-group">
+                <input
+                    name="duration"
+                    value={betDetails.duration}
+                    onChange={handleChange}
+                    placeholder="Durée"
+                    type="number"
+                    min="1"
+                />
+                <select
+                    name="durationType"
+                    value={betDetails.durationType}
+                    onChange={handleChange}
+                >
+                    <option value="days">Jours</option>
+                    <option value="hours">Heures</option>
+                    <option value="minutes">Minutes</option>
+                </select>
+            </div>
 
             {/* Soumettre le pari */}
-            <button type="submit">Créer le Paris</button>
+            <button type="submit" className="submit-btn">Créer le Paris</button>
         </form>
     );
 }
