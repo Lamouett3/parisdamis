@@ -1,20 +1,69 @@
+.presentation-container {
+    display: flex;
+    justify-content: center;
+    /* Centre horizontalement */
+    align-items: center;
+    /* Centre verticalement */
+    height: 100vh;
+    /* Hauteur de la fenêtre visible */
+    background-color: #f0f0f0;
+    /* Arrière-plan doux pour contraster avec le contenu */
+}
+
 .presentation {
     text-align: center;
-    margin-bottom: 20px;
-    width: 40%;
-    margin: auto;
-    padding: 20px;
-    background-color: #f4f4f4;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    /* Limiter la largeur pour une meilleure lisibilité */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.presentation:hover {
+    transform: translateY(-5px);
+    /* Légère élévation au survol */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    /* Ombre plus marquée */
 }
 
 .presentation h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+    font-family: 'Roboto', sans-serif;
+    /* Typographie moderne */
 }
 
 .presentation p {
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    /* Couleur de texte plus douce */
+    margin-bottom: 20px;
+    font-family: 'Open Sans', sans-serif;
+    /* Typographie simple et lisible */
+    transition: color 0.3s ease;
+}
+
+.presentation p:hover {
+    color: #007BFF;
+    /* Changement de couleur du texte au survol */
+}
+
+@media screen and (max-width: 768px) {
+    .presentation {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    .presentation h1 {
+        font-size: 28px;
+    }
+
+    .presentation p {
+        font-size: 16px;
+    }
 }

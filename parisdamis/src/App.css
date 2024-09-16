@@ -1,38 +1,57 @@
+/* Appliquer un fond dégradé à toute la page */
 body, html {
   margin: 0;
   padding: 0;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  background: #f4f4f4;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
   color: #333;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 button {
   background-color: #007BFF;
   color: white;
   border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
+  padding: 12px 24px;
+  border-radius: 25px;
+  /* Arrondir les boutons */
   cursor: pointer;
   font-size: 16px;
-  transition: background-color 0.3s;
+  transition: all 0.3s ease;
+  /* Transition douce pour effet fluide */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  /* Ombre légère */
 }
 
 button:hover {
   background-color: #0056b3;
+  transform: translateY(-3px);
+  /* Effet de déplacement au survol */
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+  /* Accentuer l'ombre */
 }
 
 input, select {
-  padding: 8px;
-  margin: 5px 0 20px 0;
+  padding: 12px;
+  margin: 10px 0;
   display: block;
-  width: 95%;
-  border: 2px solid #ccc;
-  border-radius: 5px;
+  width: 100%;
+  /* Ajuster pour mobile */
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
 }
 
-label {
-  margin-bottom: 5px;
-  font-weight: bold;
+input:focus, select:focus {
+  border-color: #007BFF;
+  /* Changer la couleur de la bordure au focus */
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  /* Effet de focus */
 }
 
 ul {
@@ -44,35 +63,43 @@ li {
   background: white;
   margin-bottom: 10px;
   padding: 15px;
-  border-radius: 5px;
+  border-radius: 10px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  /* Ombre subtile */
 }
 
 .App {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  background-color: #f5f5f5;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
 }
 
 .login-container {
   background-color: #ffffff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  border-radius: 12px;
+  /* Arrondir les coins du conteneur */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  /* Ombre accentuée */
   text-align: center;
+  width: 100%;
+  max-width: 400px;
+  animation: fadeIn 1s ease-in-out;
+  /* Animation d'apparition */
 }
 
-.login-form {
-  display: flex;
-  flex-direction: column;
+h2 {
+  color: #333;
+  font-size: 2rem;
+  margin-bottom: 20px;
 }
 
 .login-form input,
 .login-form button {
-  margin: 10px 0;
-  padding: 10px;
+  margin: 15px 0;
+  padding: 12px;
   font-size: 16px;
 }
 
@@ -87,20 +114,27 @@ li {
   left: 50%;
   transform: translate(-50%, -50%);
   background-color: #ffffff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   z-index: 1000;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
 
-.App .login-container,
-.App .betting-section,
-.signup-container {
-  transition: filter 0.3s ease;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.login-form {
-  width: 40%;
-  margin: auto;
+/* Amélioration mobile */
+@media screen and (max-width: 768px) {
+  .login-container, .signup-container {
+    width: 85%;
+  }
 }
