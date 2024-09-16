@@ -10,7 +10,7 @@ function Home({ onLogout, currentUser, onAddUser }) {
 
     return (
         <div className="home-container">
-            <h1>Bienvenue sur la page d'accueil</h1>
+            <h1>Paris d’Amis : <br /> Des paris sans limite, des amis sans peur</h1>
             
             {/* Intégrer le bouton social */}
             <SocialButton currentUser={currentUser} onLogout={onLogout} onAddUser={onAddUser} />

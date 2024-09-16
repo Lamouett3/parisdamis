@@ -21,6 +21,15 @@ function App() {
     // État pour stocker les informations de l'utilisateur connecté
     const [currentUser, setCurrentUser] = useState(null); 
 
+    // Effet pour récupérer l'utilisateur connecté à partir du localStorage lors du premier rendu
+    useEffect(() => {
+        const savedUser = localStorage.getItem('currentUser');
+        if (savedUser) {
+            setIsUserLoggedIn(true);
+            setCurrentUser(JSON.parse(savedUser)); // Charger les infos de l'utilisateur connecté
+        }
+    }, []);
+
     // Effet pour sauvegarder les paris dans le localStorage à chaque fois que 'bets' est mis à jour
     useEffect(() => {
         localStorage.setItem('bets', JSON.stringify(bets));
@@ -30,12 +39,14 @@ function App() {
     const handleLogin = (user) => {
         setIsUserLoggedIn(true); // Marquer l'utilisateur comme connecté
         setCurrentUser(user); // Stocker les informations de l'utilisateur connecté
+        localStorage.setItem('currentUser', JSON.stringify(user)); // Sauvegarder l'utilisateur dans le localStorage
     };
 
     // Fonction qui est appelée lorsque l'utilisateur se déconnecte
     const handleLogout = () => {
         setIsUserLoggedIn(false); // Marquer l'utilisateur comme déconnecté
         setCurrentUser(null); // Réinitialiser les informations de l'utilisateur
+        localStorage.removeItem('currentUser'); // Supprimer l'utilisateur du localStorage
     };
 
     // Fonction pour ajouter un nouveau pari à la liste des paris
