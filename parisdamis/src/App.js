@@ -5,37 +5,44 @@ import SignUpForm from './components/SignUpForm';
 import Home from './pages/Home';
 import './App.css';
 
+// Création du contexte pour les paris, qui permettra de partager les informations entre plusieurs composants
 export const BetsContext = createContext();
 
 function App() {
+    // État pour stocker les paris (récupérés depuis le localStorage s'ils existent)
     const [bets, setBets] = useState(() => {
         const savedBets = localStorage.getItem('bets');
         return savedBets ? JSON.parse(savedBets) : [];
     });
 
+    // État pour savoir si l'utilisateur est connecté ou non
     const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
-    const [currentUser, setCurrentUser] = useState(null); // État pour l'utilisateur connecté
+    // État pour stocker les informations de l'utilisateur connecté
+    const [currentUser, setCurrentUser] = useState(null); 
 
+    // Effet pour sauvegarder les paris dans le localStorage à chaque fois que 'bets' est mis à jour
     useEffect(() => {
         localStorage.setItem('bets', JSON.stringify(bets));
     }, [bets]);
 
+    // Fonction qui est appelée lorsque l'utilisateur se connecte
     const handleLogin = (user) => {
-        setIsUserLoggedIn(true);
-        setCurrentUser(user); // Stocker l'utilisateur lors de la connexion
+        setIsUserLoggedIn(true); // Marquer l'utilisateur comme connecté
+        setCurrentUser(user); // Stocker les informations de l'utilisateur connecté
     };
 
+    // Fonction qui est appelée lorsque l'utilisateur se déconnecte
     const handleLogout = () => {
-        setIsUserLoggedIn(false);
-        setCurrentUser(null); // Réinitialiser l'utilisateur lors de la déconnexion
+        setIsUserLoggedIn(false); // Marquer l'utilisateur comme déconnecté
+        setCurrentUser(null); // Réinitialiser les informations de l'utilisateur
     };
 
-    // Fonction pour ajouter un pari
+    // Fonction pour ajouter un nouveau pari à la liste des paris
     const addBet = (newBet) => {
         setBets(currentBets => [...currentBets, newBet]);
     };
 
-    // Fonction pour supprimer un pari
+    // Fonction pour supprimer un pari de la liste des paris en fonction de son index
     const removeBet = (index) => {
         if (window.confirm("Voulez-vous vraiment clôturer ce pari ?")) {
             setBets(currentBets => currentBets.filter((_, i) => i !== index));
@@ -43,20 +50,25 @@ function App() {
     };
 
     return (
+        // Fournir le contexte des paris aux composants enfants
         <BetsContext.Provider value={{ bets, addBet, removeBet }}>
             <Router>
                 <Routes>
+                    {/* Route pour la page de connexion */}
                     <Route
                         path="/"
                         element={
+                            // Si l'utilisateur est connecté, rediriger vers la page d'accueil (Home)
                             isUserLoggedIn ? (
                                 <Navigate to="/home" />
                             ) : (
+                                // Sinon, afficher le formulaire de connexion
                                 <div className="login-container">
                                     <h2>Connexion</h2>
                                     {/* Passez handleLogin pour gérer la connexion et définir l'utilisateur */}
                                     <LoginForm onLogin={handleLogin} />
                                     <p>
+                                        {/* Lien pour aller à la page de création de compte */}
                                         <Link to="/signup">
                                             <button>Créer un compte</button>
                                         </Link>
@@ -65,17 +77,21 @@ function App() {
                             )
                         }
                     />
+                    {/* Route pour la page d'accueil après la connexion */}
                     <Route
                         path="/home"
                         element={
+                            // Si l'utilisateur est connecté, afficher la page Home
                             isUserLoggedIn ? (
-                                // Passez currentUser à Home
+                                // Passez currentUser à Home pour l'utiliser dans la page d'accueil
                                 <Home onLogout={handleLogout} currentUser={currentUser} />
                             ) : (
+                                // Si l'utilisateur n'est pas connecté, rediriger vers la page de connexion
                                 <Navigate to="/" />
                             )
                         }
                     />
+                    {/* Route pour la page d'inscription */}
                     <Route path="/signup" element={<SignUpForm />} />
                 </Routes>
             </Router>
