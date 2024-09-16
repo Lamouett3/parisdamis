@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Utilisation de useNavigate pour la redirection
+import { useNavigate } from 'react-router-dom';
 
-function Login({ onLogin }) {
+function LoginForm({ onLogin }) {
     const [email, setEmail] = useState('');
     const [message, setMessage] = useState('');
-    const navigate = useNavigate(); // Utilisation du hook useNavigate pour rediriger après connexion réussie
+    const navigate = useNavigate();
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-
-        console.log("Tentative de connexion avec l'email :", email); // Débogage de l'email saisi
-
+        
         try {
             const response = await fetch('http://localhost:5001/login', {
                 method: 'POST',
@@ -22,23 +20,18 @@ function Login({ onLogin }) {
 
             if (response.ok) {
                 const result = await response.json();
-                console.log("Réponse du serveur :", result); // Débogage de la réponse du serveur
-
-                // Vérification si le message de connexion est "User logged in successfully"
-                if (result.message === 'User logged in successfully') {
+                if (result.success) {
                     setMessage(`Bienvenue ${email}! Vous êtes connecté.`);
-                    onLogin();  // Appeler la fonction pour changer l'état de connexion
-                    navigate('/home');  // Redirection vers la page d'accueil
+                    onLogin({ email });  // Passer l'utilisateur connecté
+                    navigate('/home');
                 } else {
                     setMessage("Adresse mail non trouvée. Veuillez créer un compte.");
                 }
             } else {
-                const result = await response.json();
-                console.log("Erreur du serveur :", result); // Débogage des erreurs du serveur
-                setMessage(result.error || "Une erreur est survenue. Veuillez réessayer.");
+                setMessage("Une erreur est survenue. Veuillez réessayer.");
             }
         } catch (error) {
-            console.error("Erreur lors de la requête :", error);
+            console.error("Erreur:", error);
             setMessage("Une erreur est survenue. Veuillez réessayer.");
         }
     };
@@ -61,4 +54,4 @@ function Login({ onLogin }) {
     );
 }
 
-export default Login;
+export default LoginForm;

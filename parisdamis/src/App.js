@@ -14,17 +14,20 @@ function App() {
     });
 
     const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
+    const [currentUser, setCurrentUser] = useState(null); // État pour l'utilisateur connecté
 
     useEffect(() => {
         localStorage.setItem('bets', JSON.stringify(bets));
     }, [bets]);
 
-    const handleLogin = () => {
+    const handleLogin = (user) => {
         setIsUserLoggedIn(true);
+        setCurrentUser(user); // Stocker l'utilisateur lors de la connexion
     };
 
     const handleLogout = () => {
         setIsUserLoggedIn(false);
+        setCurrentUser(null); // Réinitialiser l'utilisateur lors de la déconnexion
     };
 
     // Fonction pour ajouter un pari
@@ -51,6 +54,7 @@ function App() {
                             ) : (
                                 <div className="login-container">
                                     <h2>Connexion</h2>
+                                    {/* Passez handleLogin pour gérer la connexion et définir l'utilisateur */}
                                     <LoginForm onLogin={handleLogin} />
                                     <p>
                                         <Link to="/signup">
@@ -65,7 +69,8 @@ function App() {
                         path="/home"
                         element={
                             isUserLoggedIn ? (
-                                <Home onLogout={handleLogout} />
+                                // Passez currentUser à Home
+                                <Home onLogout={handleLogout} currentUser={currentUser} />
                             ) : (
                                 <Navigate to="/" />
                             )
