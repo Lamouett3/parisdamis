@@ -15,8 +15,11 @@ function Home({ onLogout, currentUser, onAddUser }) {
             {/* Intégrer le bouton social */}
             <SocialButton currentUser={currentUser} onLogout={onLogout} onAddUser={onAddUser} />
             
-            <CreateBetGroup addBet={addBet} />
-            <BetsInProgress bets={bets} removeBet={removeBet} />
+            {/* Passer currentUser à CreateBetGroup pour associer l'utilisateur aux paris */}
+            <CreateBetGroup addBet={addBet} currentUser={currentUser} />
+            
+            {/* Passer currentUser à BetsInProgress pour n'afficher que les paris de l'utilisateur */}
+            <BetsInProgress bets={bets} removeBet={removeBet} currentUser={currentUser} />
         </div>
     );
 }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './CreateBetGroup.css';
 
-function CreateBetGroup({ addBet }) {
+function CreateBetGroup({ addBet, currentUser }) {  // Ajout de currentUser comme prop
     const [betDetails, setBetDetails] = useState({
         participants: [],
         stake: '',
@@ -59,7 +59,14 @@ function CreateBetGroup({ addBet }) {
             endDate = new Date(now.getTime() + betDetails.duration * 60 * 1000);  
         }
 
-        addBet({ ...betDetails, endDate: endDate.toISOString() });
+        // Ajouter les détails de l'utilisateur connecté (currentUser)
+        const newBet = { 
+            ...betDetails, 
+            endDate: endDate.toISOString(),
+            createdBy: currentUser // Ajout de l'utilisateur qui a créé le pari
+        };
+
+        addBet(newBet);
 
         setBetDetails({
             participants: [],

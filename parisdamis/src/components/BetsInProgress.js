@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import './BetsInProgress.css';
 
-function BetsInProgress({ bets, removeBet }) {
+function BetsInProgress({ bets, removeBet, currentUser }) { // Ajout de currentUser
     const [timers, setTimers] = useState({});
 
-    // Utiliser useEffect pour mettre à jour le compte à rebours toutes les secondes
     useEffect(() => {
         const intervalId = setInterval(() => {
             const updatedTimers = {};
@@ -15,11 +14,9 @@ function BetsInProgress({ bets, removeBet }) {
             setTimers(updatedTimers);
         }, 1000);
 
-        // Nettoyage de l'intervalle lorsque le composant est démonté
         return () => clearInterval(intervalId);
     }, [bets]);
 
-    // Fonction pour calculer le temps restant pour chaque pari
     const calculateTimeRemaining = (endDate) => {
         const now = new Date();
         const end = new Date(endDate);
@@ -37,7 +34,6 @@ function BetsInProgress({ bets, removeBet }) {
         return `${days}j ${hours}h ${minutes}m ${seconds}s`;
     };
 
-    // Fonction pour formater l'affichage des participants
     const formatParticipants = (participants) => {
         if (participants.length === 2) {
             return `${participants[0]} a parié contre ${participants[1]}`;
@@ -48,18 +44,25 @@ function BetsInProgress({ bets, removeBet }) {
         return participants[0] || 'Participants non définis';
     };
 
+    // Filtrer les paris pour ne montrer que ceux créés par l'utilisateur connecté
+    const userBets = bets.filter(bet => bet.createdBy.email === currentUser.email);
+
     return (
         <div className="bets-in-progress">
             <h3>Paris en Cours</h3>
-            {bets.map((bet, index) => (
-                <div key={index} className="bet-card">
-                    <p className="bet-participants">{formatParticipants([...bet.participants])}</p>
-                    <p className="bet-item">Objet du pari : {bet.betItem}</p> {/* Affichage de l'objet du pari */}
-                    <p className="bet-stake">Mise : {bet.stake} €</p> {/* Affichage de la mise en euros */}
-                    <p className="bet-timer">Temps restant : {timers[index] || 'Calcul en cours...'}</p>
-                    <button className="bet-close-btn" onClick={() => removeBet(index)}>Clôturer</button>
-                </div>
-            ))}
+            {userBets.length === 0 ? (
+                <p>Vous n'avez pas de paris en cours.</p>
+            ) : (
+                userBets.map((bet, index) => (
+                    <div key={index} className="bet-card">
+                        <p className="bet-participants">{formatParticipants([...bet.participants])}</p>
+                        <p className="bet-item">Objet du pari : {bet.betItem}</p>
+                        <p className="bet-stake">Mise : {bet.stake} €</p>
+                        <p className="bet-timer">Temps restant : {timers[index] || 'Calcul en cours...'}</p>
+                        <button className="bet-close-btn" onClick={() => removeBet(index)}>Clôturer</button>
+                    </div>
+                ))
+            )}
         </div>
     );
 }
