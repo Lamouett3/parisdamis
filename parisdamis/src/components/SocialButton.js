@@ -1,29 +1,60 @@
 import React, { useState } from 'react';
 import './SocialButton.css';
 
-function SocialButton({ currentUser, onLogout, onAddUser }) {
+function SocialButton({ currentUser, onLogout }) {
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-    const [friendRequests, setFriendRequests] = useState([{ id: 1, name: 'Jean Dupont' }]); // Exemple de demande
-    const [friends, setFriends] = useState([{ id: 2, name: 'Marie Curie' }]); // Exemple d'ami
+    const [searchTerm, setSearchTerm] = useState('');  // Stocke le terme de recherche
+    const [errorMessage, setErrorMessage] = useState(''); // Stocke les messages d'erreur
+    const [friendRequests, setFriendRequests] = useState([]); // Stocke les demandes d'amis
+    const [users, setUsers] = useState([]); // Stocker les utilisateurs de users.json
 
     const toggleDropdown = () => {
         setIsDropdownOpen(!isDropdownOpen);
     };
 
-    const acceptRequest = (requestId) => {
-        const acceptedFriend = friendRequests.find((request) => request.id === requestId);
-        setFriends((prevFriends) => [...prevFriends, acceptedFriend]); // Ajouter à la liste des amis
-        setFriendRequests((prevRequests) => prevRequests.filter((request) => request.id !== requestId)); // Retirer de la liste des demandes
-    };
-
-    const declineRequest = (requestId) => {
-        setFriendRequests((prevRequests) => prevRequests.filter((request) => request.id !== requestId)); // Supprimer la demande
-    };
-
-    const removeFriend = (friendId) => {
-        if (window.confirm("Voulez-vous vraiment supprimer cet ami ?")) {
-            setFriends((prevFriends) => prevFriends.filter((friend) => friend.id !== friendId)); // Supprimer l'ami de la liste
+    // Chargement des utilisateurs depuis le fichier users.json
+    const loadUsers = async () => {
+        try {
+            const response = await fetch('/parisdamis/backend/users.json');
+            const usersData = await response.json();
+            setUsers(usersData); // Stocker les utilisateurs dans le state
+        } catch (error) {
+            console.error("Erreur lors du chargement des utilisateurs :", error);
         }
+    };
+
+    // Appel de la fonction pour charger les utilisateurs lors du premier affichage
+    useState(() => {
+        loadUsers();
+    }, []);
+
+    // Fonction pour rechercher un utilisateur dans le fichier users.json
+    const handleSearch = () => {
+        const foundUser = users.find(user => user.email === searchTerm);
+        if (foundUser) {
+            // Si l'utilisateur est trouvé, envoyer une demande d'ami
+            sendFriendRequest(foundUser);
+        } else {
+            // Sinon, afficher un message d'erreur
+            setErrorMessage("Cet utilisateur n'existe pas.");
+        }
+    };
+
+    // Simule l'envoi d'une demande d'amis
+    const sendFriendRequest = (user) => {
+        // Ajouter une demande d'amis
+        setFriendRequests([...friendRequests, user]);
+        setErrorMessage(''); // Réinitialiser les messages d'erreur
+        setSearchTerm(''); // Vider le champ de recherche
+    };
+
+    const handleInputChange = (e) => {
+        setSearchTerm(e.target.value);
+    };
+
+    // Fonction pour supprimer une demande d'amis acceptée ou refusée
+    const handleRemoveFriendRequest = (user) => {
+        setFriendRequests(friendRequests.filter(request => request.email !== user.email));
     };
 
     return (
@@ -31,33 +62,37 @@ function SocialButton({ currentUser, onLogout, onAddUser }) {
             <p>Connecté en tant que : {currentUser.email}</p>
             
             {isDropdownOpen && (
-                <div className="dropdown-menu">
-                    <p onClick={onAddUser}>Ajouter un utilisateur</p>
-                    <p>Mes amis</p>
-                    
-                    {/* Demandes d'amis en attente */}
+                <div className="dropdown-menu" onClick={(e) => e.stopPropagation()}>
+                    <div className="search-user">
+                        <input 
+                            type="text" 
+                            value={searchTerm} 
+                            onChange={handleInputChange} 
+                            placeholder="Rechercher un utilisateur"
+                        />
+                        <button onClick={handleSearch}>Rechercher</button>
+                        {errorMessage && <p className="error-message">{errorMessage}</p>}
+                    </div>
+
+                    {/* Afficher les demandes d'amis */}
                     {friendRequests.length > 0 && (
                         <div className="friend-requests">
                             <h4>Demandes en attente</h4>
-                            {friendRequests.map((request) => (
-                                <div key={request.id} className="friend-request">
-                                    <span>{request.name}</span>
-                                    <button onClick={() => acceptRequest(request.id)} className="accept-button">Accepter</button>
-                                    <button onClick={() => declineRequest(request.id)} className="decline-button">Refuser</button>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                    
-                    {/* Liste des amis */}
-                    {friends.length > 0 && (
-                        <div className="friends-list">
-                            <h4>Amis</h4>
-                            {friends.map((friend) => (
-                                <div key={friend.id} className="friend-item">
-                                    <span>{friend.name}</span>
-                                    {/* Ajouter une petite croix pour supprimer un ami */}
-                                    <span className="remove-friend" onClick={() => removeFriend(friend.id)}>&times;</span>
+                            {friendRequests.map((request, index) => (
+                                <div key={index} className="friend-request">
+                                    <p>{request.firstName} {request.lastName} ({request.email})</p>
+                                    <button 
+                                        className="accept-button" 
+                                        onClick={() => handleRemoveFriendRequest(request)}
+                                    >
+                                        Accepter
+                                    </button>
+                                    <button 
+                                        className="decline-button" 
+                                        onClick={() => handleRemoveFriendRequest(request)}
+                                    >
+                                        Refuser
+                                    </button>
                                 </div>
                             ))}
                         </div>
