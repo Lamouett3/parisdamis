@@ -22,7 +22,6 @@
     width: 200px;
 }
 
-/* Supprimer hover, on gère via isDropdownOpen dans le composant */
 .social-button .dropdown-menu {
     display: block;
 }
@@ -67,12 +66,64 @@
     background-color: #45a049;
 }
 
-/* Style pour "Mes amis" */
-.dropdown-menu p:last-child {
-    color: #007BFF;
-    text-align: left;
+/* Style pour les demandes d'amis en attente */
+.friend-requests {
+    margin-top: 10px;
 }
 
-.dropdown-menu p:last-child:hover {
-    background-color: #e0f7ff;
+.friend-request {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.accept-button, .decline-button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.accept-button {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.decline-button {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.accept-button:hover {
+    background-color: #45a049;
+}
+
+.decline-button:hover {
+    background-color: #e60000;
+}
+
+/* Style pour la liste des amis */
+.friends-list {
+    margin-top: 10px;
+}
+
+.friends-list .friend-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.friends-list .remove-friend {
+    color: red;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.friends-list .remove-friend:hover {
+    color: darkred;
 }
