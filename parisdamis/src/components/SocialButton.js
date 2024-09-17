@@ -15,6 +15,7 @@ function SocialButton({ currentUser, onLogout, onAddUser }) {
             {isDropdownOpen && (
                 <div className="dropdown-menu">
                     <p onClick={onAddUser}>Ajouter un utilisateur</p>
+                    <p onClick={() => alert('Liste de mes amis à implémenter')}>Mes amis</p> {/* Nouvel élément */}
                     <button className="logout-button" onClick={onLogout}>
                         Déconnexion
                     </button>

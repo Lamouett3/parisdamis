@@ -3,7 +3,6 @@
     display: inline-block;
     cursor: pointer;
     color: green;
-    /* Texte en vert */
     font-weight: bold;
     padding: 10px;
     background-color: #f0f0f0;
@@ -66,4 +65,14 @@
 
 .add-user-button:hover {
     background-color: #45a049;
+}
+
+/* Style pour "Mes amis" */
+.dropdown-menu p:last-child {
+    color: #007BFF;
+    text-align: left;
+}
+
+.dropdown-menu p:last-child:hover {
+    background-color: #e0f7ff;
 }
