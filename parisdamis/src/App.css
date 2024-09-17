@@ -5,7 +5,6 @@ body, html {
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   background: linear-gradient(135deg, #6e8efb, #a777e3);
   color: #333;
-  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -79,6 +78,9 @@ li {
 .login-container {
   background-color: #ffffff;
   padding: 40px;
+  padding-top: 15%;
+  margin-bottom: 5%;
+  margin-top: 5%;
   border-radius: 12px;
   /* Arrondir les coins du conteneur */
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
